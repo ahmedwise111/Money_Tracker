@@ -26,10 +26,3 @@ Google Play heavily restricts SMS permissions. For personal sideloading, install
 
 ## Currency handling
 v1.2 does not convert SAR to BHD. Totals therefore represent recorded numeric amounts across selected currencies. A future release should add an exchange-rate table or user-defined conversion rate.
-
-## Build APK online without Android Studio
-
-This project includes `.github/workflows/build-apk.yml`.
-Upload the project to a GitHub repository, open the **Actions** tab, choose
-**Build Money Tracker APK**, select **Run workflow**, and download the APK artifact
-from the completed workflow run.
