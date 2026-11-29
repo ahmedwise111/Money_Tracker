@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/surface" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Money Tracker" android:textSize="28sp" android:textStyle="bold" android:textColor="@color/text" />
+        <TextView android:id="@+id/versionText" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="v1.2 • Private on-device spending assistant" android:textColor="@color/muted" android:layout_marginBottom="14dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:background="@drawable/card_bg" android:layout_marginBottom="12dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sources"
+                android:textStyle="bold" android:textSize="17sp" android:textColor="@color/text" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <CheckBox android:id="@+id/cbBeyon" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Beyon Money" android:checked="true" />
+                <CheckBox android:id="@+id/cbAlsalam" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Al Salam" android:checked="true" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <CheckBox android:id="@+id/cbStc" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="STC Pay" android:checked="true" />
+                <CheckBox android:id="@+id/cbBenefit" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="BenefitPay" android:checked="true" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="12dp">
+            <Button android:id="@+id/refreshButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Update SMS" />
+            <Space android:layout_width="8dp" android:layout_height="1dp" />
+            <Button android:id="@+id/exportButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Export CSV + Excel" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:background="@drawable/card_bg" android:layout_marginBottom="12dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Summary"
+                android:textStyle="bold" android:textSize="17sp" android:textColor="@color/text" />
+            <TextView android:id="@+id/summaryText" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="No transactions yet" android:textSize="18sp" android:textColor="@color/text" android:paddingTop="8dp" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:background="@drawable/card_bg" android:layout_marginBottom="12dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Spending trend"
+                android:textStyle="bold" android:textSize="17sp" android:textColor="@color/text" />
+            <com.ahmed.moneytracker.TrendChartView android:id="@+id/trendChart" android:layout_width="match_parent" android:layout_height="220dp" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:background="@drawable/card_bg" android:layout_marginBottom="12dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Spending by category"
+                android:textStyle="bold" android:textSize="17sp" android:textColor="@color/text" />
+            <com.ahmed.moneytracker.PieChartView android:id="@+id/pieChart" android:layout_width="match_parent" android:layout_height="240dp" />
+            <TextView android:id="@+id/categoryLegend" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/muted" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:background="@drawable/card_bg" android:layout_marginBottom="12dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Weekly AI recommendations"
+                android:textStyle="bold" android:textSize="17sp" android:textColor="@color/text" />
+            <TextView android:id="@+id/recommendationText" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Import transactions to generate recommendations." android:textColor="@color/text" android:paddingTop="8dp" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:background="@drawable/card_bg" android:layout_marginBottom="20dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ask Money AI"
+                android:textStyle="bold" android:textSize="17sp" android:textColor="@color/text" />
+            <EditText android:id="@+id/chatInput" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Example: Where can I reduce spending?" android:inputType="text" />
+            <Button android:id="@+id/chatButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ask" />
+            <TextView android:id="@+id/chatAnswer" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/text" android:paddingTop="8dp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
