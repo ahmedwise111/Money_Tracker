@@ -1,0 +1,7 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'com.aimoney.tracker.v6'
+ compileSdk 35
+ defaultConfig { applicationId 'com.aimoney.tracker.v6'; minSdk 26; targetSdk 35; versionCode 6; versionName '6.0-preview' }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
