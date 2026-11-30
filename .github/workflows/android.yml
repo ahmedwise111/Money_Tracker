@@ -18,14 +18,16 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Check Android SDK
+      - name: Prepare Android SDK
         run: |
-          echo "$ANDROID_HOME"
-          ls "$ANDROID_HOME/platforms"
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "Android SDK: $SDK"
 
-      - name: Install Android SDK 35
-        run: |
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          if [ ! -d "$SDK/platforms/android-35" ] || [ ! -d "$SDK/build-tools/35.0.0" ]; then
+            "$SDK/cmdline-tools/latest/bin/sdkmanager" \
+              "platforms;android-35" \
+              "build-tools;35.0.0"
+          fi
 
       - name: Build v6 APK
         working-directory: AI_Expenses_Manager_v6_Android_Source
