@@ -1,4 +1,4 @@
-name: Build Money Tracker APK
+name: Build AI Expenses Manager v6 APK
 
 on: [push, workflow_dispatch]
 
@@ -12,19 +12,23 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.7
+          gradle-version: '8.9'
 
-      - name: Build v1.3 APK
-        run: |
-          cd MoneyTracker_v1.3_Source/ExpenseTracker
-          gradle assembleDebug --no-daemon
+      - name: Build v6 APK
+        working-directory: AI_Expenses_Manager_v6_Android_Source
+        run: gradle :app:assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
-          name: MoneyTracker-v1.3-APK
-          path: MoneyTracker_v1.3_Source/ExpenseTracker/app/build/outputs/apk/debug/app-debug.apk
+          name: AI-Expenses-Manager-v6-APK
+          path: AI_Expenses_Manager_v6_Android_Source/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
