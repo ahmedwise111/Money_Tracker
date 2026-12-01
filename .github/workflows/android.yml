@@ -9,9 +9,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v5
         with: {distribution: temurin, java-version: 17}
-      - uses: android-actions/setup-android@v3
+      - run: yes | sdkmanager --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: 8.9}
       - run: gradle assembleDebug
+        working-directory: "AI_Expenses_Manager_v1.6 (1)"
       - uses: actions/upload-artifact@v4
-        with: {name: AI-Expenses-Manager-1.6, path: app/build/outputs/apk/debug/app-debug.apk}
+        with:
+          name: AI-Expenses-Manager-1.6
+          path: "AI_Expenses_Manager_v1.6 (1)/app/build/outputs/apk/debug/app-debug.apk"
