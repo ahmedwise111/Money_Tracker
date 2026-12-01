@@ -1,9 +1,0 @@
-<resources>
-    <color name="primary">#155EEF</color>
-    <color name="primary_dark">#0B3EA8</color>
-    <color name="surface">#F6F8FC</color>
-    <color name="text">#172B4D</color>
-    <color name="muted">#5E6C84</color>
-    <color name="good">#168A49</color>
-    <color name="warning">#C77700</color>
-</resources>
